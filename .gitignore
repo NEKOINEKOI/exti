@@ -1,0 +1,17 @@
+_cdp_profile/
+_cdp_profile_verify/
+*_contact-sheet.jpg
+_check_*.png
+asset-contact-sheet.jpg
+fixed-assets-contact-sheet.jpg
+result-wide-current-contact-sheet.jpg
+wide-result-contact-sheet*.jpg
+
+assets/cards-source/
+assets/rank-source/
+assets/result-wide-source/
+assets/results/
+assets/source/
+
+.DS_Store
+Thumbs.db

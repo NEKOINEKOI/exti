@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>这个前任能挽回吗？</title>
+  <style>
+    :root {
+      --bg: #f7f0e6;
+      --card: #fffdf8;
+      --ink: #21182f;
+      --muted: #756a7f;
+      --purple: #7b4dff;
+      --purple-dark: #5934d6;
+      --line: rgba(33, 24, 47, 0.12);
+      --shadow: 0 18px 45px rgba(48, 30, 87, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(123, 77, 255, 0.18), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255, 107, 107, 0.12), transparent 28%),
+        var(--bg);
+      color: var(--ink);
+    }
+    .page { min-height: 100vh; padding: 28px 18px 34px; }
+    .wrap { width: min(980px, 100%); margin: 0 auto; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; gap: 12px; }
+    .brand { font-weight: 900; letter-spacing: -0.04em; font-size: 22px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255, 253, 248, 0.75); font-size: 13px; color: var(--muted);
+    }
+    .hero, .section, .question-card, .result-hero {
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.82);
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: 46px 28px; border-radius: 34px; position: relative; overflow: hidden; }
+    .hero:after {
+      content: "EXTI"; position: absolute; right: -16px; top: 14px;
+      font-size: 120px; font-weight: 1000; color: rgba(123, 77, 255, 0.08);
+      letter-spacing: -0.08em; pointer-events: none;
+    }
+    h1 { font-size: clamp(42px, 8vw, 78px); line-height: 0.95; letter-spacing: -0.08em; margin: 0 0 18px; max-width: 760px; position: relative; z-index: 1; }
+    h2 { font-size: 28px; letter-spacing: -0.04em; margin: 0 0 14px; }
+    h3 { margin: 0; font-size: 20px; letter-spacing: -0.03em; }
+    p { line-height: 1.75; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 0 26px; position: relative; z-index: 1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; position: relative; z-index: 1; }
+    button { border: 0; cursor: pointer; font-family: inherit; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+    button:hover { transform: translateY(-1px); }
+    .btn { padding: 14px 20px; border-radius: 999px; font-size: 16px; font-weight: 800; }
+    .btn-primary { background: var(--purple); color: white; box-shadow: 0 10px 25px rgba(123, 77, 255, 0.32); }
+    .btn-primary:hover { background: var(--purple-dark); }
+    .btn-ghost { background: rgba(255, 253, 248, 0.85); border: 1px solid var(--line); color: var(--ink); }
+    .btn-danger { background: #21182f; color: white; }
+    .btn-soft { background: #efe7ff; color: var(--purple-dark); }
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .section { margin-top: 22px; padding: 24px; border-radius: 28px; box-shadow: 0 12px 28px rgba(48, 30, 87, 0.07); }
+    .stat { padding: 20px; border-radius: 24px; border: 1px solid var(--line); background: var(--card); }
+    .stat-num { font-size: 34px; font-weight: 1000; letter-spacing: -0.05em; color: var(--purple); margin-bottom: 4px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; color: var(--muted); }
+    .rank-item {
+      display: grid; grid-template-columns: 60px 54px 1fr auto; gap: 14px; align-items: center;
+      padding: 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); margin-top: 12px;
+    }
+    .rank-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #efe7ff;
+      box-shadow: 0 6px 12px rgba(48,30,87,.12);
+      display: grid;
+      place-items: center;
+      color: var(--purple-dark);
+      font-weight: 1000;
+    }
+    .rank-no { font-weight: 1000; font-size: 22px; color: var(--purple); }
+    .rank-count { font-weight: 900; white-space: nowrap; }
+    .question-card { margin-top: 28px; padding: 26px; border-radius: 30px; background: var(--card); }
+    .progress { height: 10px; border-radius: 999px; background: rgba(33, 24, 47, 0.08); overflow: hidden; margin: 18px 0 24px; }
+    .bar { height: 100%; width: 0%; background: var(--purple); border-radius: 999px; transition: width .2s ease; }
+    .option {
+      width: 100%; text-align: left; padding: 16px; border-radius: 18px;
+      border: 1px solid var(--line); background: #fffaf0; margin-top: 10px;
+      font-size: 16px; line-height: 1.55; color: var(--ink);
+    }
+    .option:hover { background: #efe7ff; border-color: rgba(123, 77, 255, .34); }
+    .result-hero { padding: 28px; border-radius: 34px; background: var(--card); }
+    .result-title { font-size: clamp(34px, 7vw, 62px); line-height: 0.98; letter-spacing: -0.08em; margin: 8px 0 16px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tag { padding: 8px 10px; border-radius: 999px; background: #efe7ff; color: var(--purple-dark); font-size: 13px; font-weight: 800; }
+    .result-block { padding: 18px; border-radius: 22px; background: #fffaf0; border: 1px solid var(--line); margin-top: 14px; }
+    .coin-box { margin-top: 18px; padding: 20px; border-radius: 28px; border: 1px solid var(--line); background: #fdf7ff; }
+    .coin {
+      width: 120px; height: 120px; margin: 18px auto; border-radius: 50%;
+      background: linear-gradient(145deg, #7b4dff, #b297ff); color: white;
+      display: grid; place-items: center; text-align: center; font-weight: 1000;
+      padding: 14px; box-shadow: 0 18px 38px rgba(123, 77, 255, .34);
+    }
+    .coin.flipping { animation: flip .9s linear infinite; }
+    @keyframes flip { from { transform: rotateY(0deg) rotateZ(0deg); } to { transform: rotateY(360deg) rotateZ(360deg); } }
+    .poster {
+      margin-top: 16px; padding: 24px; border-radius: 28px;
+      background: radial-gradient(circle at top right, rgba(123, 77, 255, .18), transparent 35%), #21182f;
+      color: white;
+    }
+    .poster h3 { font-size: 30px; line-height: 1.05; margin-top: 8px; }
+    .share-note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(123, 77, 255, .08);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .safe { margin-top: 18px; font-size: 13px; color: var(--muted); line-height: 1.7; position: relative; z-index: 1; }
+    .footer { margin-top: 34px; padding: 22px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
+    .footer b { color: var(--ink); }
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(33, 24, 47, 0.45);
+      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 9999;
+    }
+    .modal, .milk-modal {
+      width: min(460px, 100%); background: #fffdf8; border: 1px solid var(--line);
+      border-radius: 28px; padding: 24px; box-shadow: 0 20px 50px rgba(33, 24, 47, 0.22); text-align: center;
+    }
+    .milk-modal {
+      width: min(430px, 100%);
+      padding: 26px 34px 28px;
+      border-radius: 30px;
+    }
+    .milk-scene, .trash-anim { width: 240px; height: 200px; margin: 0 auto 12px; display: block; overflow: visible; }
+    .milk-modal .milk-scene {
+      width: 210px;
+      height: 170px;
+      margin: -4px auto 8px;
+    }
+    .milk-modal h3 {
+      margin: 10px 0 6px;
+      font-size: 24px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: #21182f;
+    }
+    .milk-modal p {
+      max-width: 320px;
+      margin: 0 auto;
+      color: #5f556b;
+      font-size: 15px;
+      line-height: 1.72;
+    }
+    .milk-modal .milk-slogan {
+      max-width: 340px;
+      margin: 18px auto 8px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: #f2eaff;
+      color: #3b197f;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 1000;
+      letter-spacing: -0.04em;
+    }
+    .milk-modal .milk-note {
+      max-width: 310px;
+      margin: 0 auto 20px;
+      color: #7a7085;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .milk-modal .btn {
+      min-width: 108px;
+      padding: 13px 22px;
+      border-radius: 14px;
+    }
+    .can-speed-lines { opacity: 0; animation: speedLinesIn 1.1s ease forwards .15s; }
+    .milk-can-group { opacity: 0; transform-origin: 130px 112px; animation: canPushIn 1.5s cubic-bezier(0.2, 0.9, 0.2, 1) forwards .15s; }
+    .can-shadow { opacity: 0; animation: shadowGrow 1.5s cubic-bezier(0.2, 0.9, 0.2, 1) forwards .15s; }
+    .can-shine { opacity: 0; animation: canShine .9s ease forwards 1.2s; }
+    .milk-text-pop { opacity: 0; animation: milkTextPop .45s ease forwards 1.45s; }
+    @keyframes speedLinesIn { to { opacity: .75; transform: scale(1); } }
+    @keyframes canPushIn { 0% { opacity: 0; transform: translateY(16px) scale(.45) rotate(-8deg); } 55% { opacity: 1; transform: translateY(0) scale(1.08) rotate(4deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+    @keyframes shadowGrow { 0% { opacity: 0; transform: scale(.45); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes canShine { 0% { opacity: 0; transform: translateX(-8px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes milkTextPop { 0% { opacity: 0; transform: translateY(8px) scale(.85); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .throw-ex { animation: throwExArc 1.8s ease-in-out forwards; transform-origin: center; }
+    .trash-lid { animation: lidOpenClose 1.8s ease-in-out forwards; transform-origin: 74px 78px; }
+    .trash-impact { opacity: 0; animation: impactFlash 1.8s ease-in-out forwards; }
+    .manga-text { opacity: 0; animation: mangaPop 1.8s ease-in-out forwards; }
+    @keyframes throwExArc { 0%,10% { transform: translate(0,-58px) rotate(-8deg) scale(1); opacity: 0; } 18% { opacity: 1; } 56% { transform: translate(0,-8px) rotate(12deg) scale(.72); opacity: 1; } 76%,100% { transform: translate(0,8px) rotate(22deg) scale(.18); opacity: 0; } }
+    @keyframes lidOpenClose { 0%,100% { transform: rotate(0deg); } 24%,58% { transform: rotate(-62deg); } }
+    @keyframes impactFlash { 0%,55% { opacity: 0; transform: scale(.4); } 66% { opacity: 1; transform: scale(1.12); } 100% { opacity: 0; transform: scale(1.18); } }
+    @keyframes mangaPop { 0%,68% { opacity: 0; transform: translateY(6px) scale(.8) rotate(-6deg); } 78%,100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+    @media (max-width: 760px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 36px 20px; }
+      .rank-item { grid-template-columns: 44px 46px 1fr; }
+      .rank-count { grid-column: 3; }
+      .nav { align-items: flex-start; flex-direction: column; }
+    }
+
+    body {
+      background:
+        linear-gradient(rgba(247, 240, 230, .9), rgba(247, 240, 230, .9)),
+        repeating-linear-gradient(45deg, rgba(33, 24, 47, .018) 0 2px, transparent 2px 9px),
+        var(--bg);
+    }
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .42;
+      background-image:
+        radial-gradient(rgba(33, 24, 47, .12) 1px, transparent 1px),
+        radial-gradient(rgba(123, 77, 255, .08) 1px, transparent 1px);
+      background-position: 0 0, 18px 22px;
+      background-size: 42px 42px, 54px 54px;
+      mix-blend-mode: multiply;
+    }
+    .page { padding-top: 24px; }
+    .wrap { width: min(1120px, 100%); }
+    body.design-mode .wrap { width: min(1448px, 100%); }
+    .nav {
+      padding: 0 4px;
+      margin-bottom: 22px;
+    }
+    body.design-mode .nav { display: none; }
+    .brand {
+      color: #3b197f;
+      font-size: 34px;
+      font-style: italic;
+      letter-spacing: -0.06em;
+      text-shadow: 0 1px 0 rgba(255,255,255,.6);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 4vw, 54px);
+      color: #352742;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .nav-links button {
+      padding: 0 0 8px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: #352742;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .nav-links button:hover {
+      color: var(--purple-dark);
+      transform: none;
+    }
+    .nav-links button:first-child {
+      color: var(--purple-dark);
+      border-bottom: 3px solid var(--purple);
+    }
+    .hero, .section, .question-card, .result-hero {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.68), rgba(255,250,240,.84)),
+        radial-gradient(circle at top right, rgba(123,77,255,.10), transparent 34%);
+      border-radius: 24px;
+      box-shadow: 0 18px 42px rgba(68, 45, 103, .14), inset 0 0 0 1px rgba(255,255,255,.45);
+    }
+    .hero {
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
+      align-items: center;
+      padding: 58px 64px;
+      border-radius: 24px;
+    }
+    .design-hero {
+      min-height: auto;
+      aspect-ratio: 1448 / 1086;
+      display: block;
+      padding: 0;
+      background: url("assets/web/fixed/page-2.png") center top / 100% 100% no-repeat;
+      border: 0;
+      box-shadow: none;
+      max-width: 1448px;
+      margin: 0 auto;
+      container-type: inline-size;
+    }
+    .design-hero:after { display: none; }
+    .hero-hotspot {
+      position: absolute;
+      border-radius: 999px;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      min-width: 0;
+      min-height: 0;
+    }
+    .hero-hotspot:hover {
+      transform: none;
+      background: transparent;
+    }
+    .hero-hotspot.start {
+      left: 18.0%;
+      top: 47.6%;
+      width: 15.4%;
+      height: 6.8%;
+    }
+    .hero-hotspot.rank {
+      left: 34.0%;
+      top: 47.6%;
+      width: 12.2%;
+      height: 6.8%;
+    }
+    .hero-count-overlay {
+      display: none;
+      position: absolute;
+      left: 17.5%;
+      top: 54.8%;
+      width: 22%;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0;
+      padding: 0;
+      border-radius: 999px;
+      background: transparent;
+      box-shadow: none;
+      color: #33253f;
+      font-weight: 900;
+      font-size: 1.1cqw;
+    }
+    .hero-count-overlay .avatar-stack { display: none; }
+    .hero-count-overlay .avatar-stack img {
+      width: clamp(22px, 3vw, 34px);
+      height: clamp(22px, 3vw, 34px);
+      margin-right: -10px;
+      border: 2px solid #fffdf8;
+      border-radius: 50%;
+      background: #efe7ff;
+      box-shadow: 0 3px 7px rgba(33,24,47,.15);
+    }
+    .hero-stat-overlay {
+      position: absolute;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+      color: #111014;
+      font-weight: 1000;
+      pointer-events: none;
+    }
+    .hero-stat-overlay strong {
+      display: inline-flex;
+      align-items: baseline;
+      color: #111014;
+      font-size: 3.25cqw;
+      line-height: 1;
+      margin-bottom: 0;
+      letter-spacing: -0.03em;
+    }
+    .hero-stat-overlay strong em {
+      font-style: normal;
+      font-size: .48em;
+      margin-left: 2px;
+      letter-spacing: 0;
+    }
+    .hero-stat-overlay span { display: none; }
+    .hero-stat-overlay.total { left: 15.95%; top: 71.9%; width: 6.8%; height: 6.8%; }
+    .hero-stat-overlay.trash { left: 45.95%; top: 71.9%; width: 7.2%; height: 6.8%; }
+    .hero-stat-overlay.good { left: 74.1%; top: 71.9%; width: 7.2%; height: 6.8%; }
+    .page-stage {
+      position: relative;
+      max-width: 1122px;
+      margin: 0 auto;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      border: 0;
+      box-shadow: none;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .page-stage:before { display: none; }
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .quiz-stage {
+      aspect-ratio: 1448 / 1086;
+      background-image: url("assets/web/fixed/page-quiz.png");
+      padding: 0;
+      max-width: 1448px;
+    }
+    .rank-stage {
+      aspect-ratio: 1448 / 1086;
+      background-image: url("assets/web/fixed/page-1.png");
+      padding: 0;
+      max-width: 1448px;
+    }
+    .about-stage, .lab-stage {
+      aspect-ratio: 1448 / 1086;
+      padding: 0;
+      max-width: 1448px;
+    }
+    .about-stage { background-image: url("assets/web/fixed/page-5.png"); }
+    .lab-stage { background-image: url("assets/web/fixed/page-4.png"); }
+    .result-stage {
+      aspect-ratio: 1448 / 1086;
+      background-image: url("assets/web/fixed/page-3.png");
+      padding: 0;
+      max-width: 1448px;
+    }
+    .stage-hotspot {
+      position: absolute;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      color: transparent;
+      box-shadow: none;
+      padding: 0;
+    }
+    .stage-hotspot:hover {
+      background: transparent;
+      transform: none;
+    }
+    .design-nav-hotspot {
+      position: absolute;
+      top: 1.35%;
+      height: 3.6%;
+      border-radius: 999px;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      z-index: 4;
+    }
+    .design-nav-hotspot:hover {
+      transform: none;
+      background: transparent;
+    }
+    .design-nav-hotspot.home { left: 29.8%; width: 6.8%; }
+    .design-nav-hotspot.test { left: 38.4%; width: 8.6%; }
+    .design-nav-hotspot.rank { left: 48.9%; width: 6.4%; }
+    .design-nav-hotspot.lab { left: 57.2%; width: 10.4%; }
+    .design-nav-hotspot.about { left: 69.3%; width: 8.7%; }
+    .design-nav-hotspot.login { left: 82.1%; width: 10.2%; }
+    .wide-stage .design-nav-hotspot { top: 1.6%; height: 5%; }
+    .wide-stage .design-nav-hotspot.home { left: 25.8%; width: 7%; }
+    .wide-stage .design-nav-hotspot.test { left: 34.5%; width: 9%; }
+    .wide-stage .design-nav-hotspot.rank { left: 45.1%; width: 6.5%; }
+    .wide-stage .design-nav-hotspot.lab { left: 52.5%; width: 11%; }
+    .wide-stage .design-nav-hotspot.about { left: 63.8%; width: 9%; }
+    .wide-stage .design-nav-hotspot.login { left: 82.6%; width: 9.4%; }
+    .article-hotspot {
+      position: absolute;
+      left: 48%;
+      width: 43.2%;
+      height: 8.4%;
+      border-radius: 18px;
+      background: transparent;
+      color: transparent;
+      box-shadow: none;
+      padding: 0;
+    }
+    .article-hotspot:hover {
+      background: transparent;
+      transform: none;
+    }
+    .article-hotspot.article-1 { top: 45.1%; }
+    .article-hotspot.article-2 { top: 56%; }
+    .article-hotspot.article-3 { top: 66.9%; }
+    .ai-modal .modal {
+      width: min(460px, 100%);
+      text-align: left;
+    }
+    .ai-modal .modal h3 {
+      font-size: 30px;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+    .ai-modal .modal .actions {
+      justify-content: center;
+      margin-top: 18px;
+    }
+    .quiz-back-home { left: 7.8%; top: 25%; width: 10%; height: 4%; }
+    .quiz-prev { left: 22.4%; top: 77.6%; width: 11.4%; height: 6.9%; }
+    .quiz-exit { left: 69.8%; top: 77.6%; width: 11.4%; height: 6.9%; }
+    .quiz-crumb {
+      position: absolute;
+      left: 6.4%;
+      top: 9.2%;
+      width: 44%;
+      color: #21182f;
+      font-size: 1.1cqw;
+      font-weight: 900;
+      letter-spacing: 0;
+      pointer-events: none;
+    }
+    .quiz-number-overlay {
+      position: absolute;
+      left: 21.7%;
+      top: 28.95%;
+      width: 18%;
+      color: #21182f;
+      font-size: 2.15cqw;
+      line-height: 1;
+      font-weight: 1000;
+      letter-spacing: 0;
+      pointer-events: none;
+    }
+    .quiz-number-overlay strong {
+      color: var(--purple);
+      font-size: 1.42em;
+      vertical-align: -.03em;
+    }
+    .quiz-title-overlay {
+      position: absolute;
+      left: 22.8%;
+      top: 39.1%;
+      width: 64%;
+      min-height: 8.2%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #21182f;
+      font-size: 2.35cqw;
+      line-height: 1.32;
+      font-weight: 1000;
+      letter-spacing: -0.03em;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+    .quiz-progress-percent, .quiz-progress-remain {
+      position: absolute;
+      top: 34.7%;
+      color: #5d4e67;
+      font-weight: 900;
+      font-size: .9cqw;
+      pointer-events: none;
+    }
+    .quiz-progress-percent {
+      left: 37.4%;
+      width: 9%;
+      text-align: center;
+    }
+    .quiz-progress-remain {
+      right: 13.2%;
+      width: 18%;
+      text-align: right;
+    }
+    .quiz-progress-line {
+      position: absolute;
+      left: 21.7%;
+      top: 33.5%;
+      width: 65.6%;
+      height: .55cqw;
+      border-radius: 99px;
+      background: rgba(33,24,47,.13);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .quiz-progress-line .bar {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #6c3bd2, #8c5bf0);
+    }
+    .quiz-option {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 8.2% 0 31%;
+      min-height: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 22px;
+      background: transparent;
+      box-shadow: none;
+      color: #21182f;
+      font-size: 1.55cqw;
+      line-height: 1.45;
+      font-weight: 1000;
+      text-align: left;
+    }
+    .quiz-option:hover {
+      background: transparent;
+      transform: none;
+    }
+    .quiz-option b {
+      display: none;
+    }
+    .quiz-option span {
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+    .quiz-option.option-a { left: 21.3%; top: 48.9%; width: 31.7%; height: 10.9%; }
+    .quiz-option.option-b { left: 54.5%; top: 48.9%; width: 31.7%; height: 10.9%; }
+    .quiz-option.option-c { left: 21.3%; top: 61.4%; width: 31.7%; height: 10.9%; }
+    .quiz-option.option-d { left: 54.5%; top: 61.4%; width: 31.7%; height: 10.9%; }
+    .quiz-note-overlay {
+      position: absolute;
+      left: 39.8%;
+      top: 80.1%;
+      width: 21%;
+      text-align: center;
+      color: #3b2c49;
+      font-size: .9cqw;
+      line-height: 1.45;
+      font-weight: 900;
+      pointer-events: none;
+    }
+    .rank-stat-overlay {
+      position: absolute;
+      top: 29.8%;
+      width: 16%;
+      height: 7.2%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #111014;
+      font-weight: 1000;
+      pointer-events: none;
+    }
+    .rank-stat-overlay strong {
+      display: inline-block;
+      color: #111014;
+      font-size: 2.55cqw;
+      line-height: 1;
+      margin-bottom: 0;
+      letter-spacing: -0.03em;
+    }
+    .rank-stat-overlay span { display: none; }
+    .rank-stat-overlay.total { left: 16.6%; }
+    .rank-stat-overlay.trash { left: 43.2%; }
+    .rank-stat-overlay.good { left: 67.0%; }
+    .rank-list-overlay {
+      position: absolute;
+      left: 16.9%;
+      top: 50.7%;
+      width: 70.1%;
+      height: 28.0%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rank-row-overlay {
+      height: 3.55cqw;
+      display: grid;
+      grid-template-columns: 3.2cqw 4.1cqw 1fr 5.2cqw;
+      gap: 1cqw;
+      align-items: center;
+      padding: 0 1.35cqw;
+      color: #21182f;
+      font-weight: 900;
+      border-radius: 18px;
+    }
+    .rank-row-overlay img {
+      width: 3.4cqw;
+      height: 3.4cqw;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 6px 14px rgba(33,24,47,.12);
+    }
+    .rank-row-overlay .rank-no { font-size: 1.55cqw; }
+    .rank-row-overlay h3 { font-size: 1.2cqw; margin: 0 0 2px; }
+    .rank-row-overlay p { margin: 0; line-height: 1.18; font-size: .78cqw; color: #705f79; }
+    .rank-row-overlay .rank-count { color: var(--purple-dark); font-size: 1.2cqw; }
+    .hero:after {
+      content: "";
+      inset: auto 0 0 0;
+      top: auto;
+      height: 86px;
+      background: linear-gradient(0deg, rgba(55, 27, 106, .18), transparent);
+      color: transparent;
+    }
+    .hero-copy { position: relative; z-index: 2; }
+    .paper-tape {
+      display: inline-block;
+      padding: 10px 18px;
+      margin-bottom: 24px;
+      background: #e8d9c4;
+      color: #21182f;
+      font-weight: 900;
+      font-size: 20px;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 5px 14px rgba(33,24,47,.10);
+    }
+    .hero h1, h1 {
+      font-weight: 1000;
+      color: #0f0d13;
+      letter-spacing: -0.07em;
+      text-shadow: 0 2px 0 rgba(255,255,255,.42);
+    }
+    .underline-scribble {
+      display: inline-block;
+      border-bottom: 7px solid rgba(123, 77, 255, .88);
+      line-height: .88;
+    }
+    .hero-visual {
+      position: relative;
+      min-height: 500px;
+      z-index: 1;
+    }
+    .hero-capsule {
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: min(520px, 100%);
+      filter: drop-shadow(0 28px 34px rgba(55, 27, 106, .25));
+    }
+    .hero-finished {
+      min-height: auto;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-finished img {
+      width: min(420px, 100%);
+      max-height: 520px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 20px;
+      box-shadow: 0 24px 38px rgba(48,30,87,.18);
+    }
+    .sticky-note {
+      position: absolute;
+      z-index: 3;
+      padding: 16px 18px;
+      background: #e6d5f4;
+      color: #32203f;
+      font-weight: 900;
+      line-height: 1.45;
+      box-shadow: 0 10px 22px rgba(33,24,47,.13);
+      transform: rotate(-8deg);
+    }
+    .sticky-note.note-a { right: 4px; top: 32px; background: #eadcc7; transform: rotate(5deg); }
+    .sticky-note.note-b { right: 12px; bottom: 34px; }
+    .hero-count {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      color: #40324d;
+      font-weight: 800;
+    }
+    .avatar-stack {
+      display: flex;
+    }
+    .avatar-stack i {
+      width: 28px;
+      height: 28px;
+      margin-right: -8px;
+      border: 2px solid #fffdf8;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b197f, #f1d7d7);
+    }
+    .btn {
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(33,24,47,.10);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6233c7, #7b4dff);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .section-title {
+      display: inline-block;
+      margin: 0 0 18px;
+      border-bottom: 5px solid rgba(123,77,255,.65);
+      font-weight: 1000;
+    }
+    .stat {
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      column-gap: 16px;
+      align-items: center;
+      min-height: 142px;
+    }
+    .stat-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #eadcff;
+      color: var(--purple-dark);
+      font-size: 30px;
+      font-weight: 1000;
+    }
+    .stat .muted { grid-column: 1 / -1; margin: 10px 0 0; }
+    .locked-rank {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .rank-blur {
+      padding: 18px;
+      border-radius: 18px;
+      filter: blur(2px);
+      opacity: .58;
+      background: #fffdf8;
+    }
+    .lock-visual img {
+      width: 100%;
+      display: block;
+      filter: drop-shadow(0 18px 22px rgba(48,30,87,.16));
+    }
+    .question-card {
+      position: relative;
+      padding: 44px;
+      overflow: hidden;
+    }
+    .question-card:before, .result-hero:before, .section:before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(90deg, transparent 0 24px, rgba(123,77,255,.10) 24px 26px, transparent 26px),
+        linear-gradient(rgba(33,24,47,.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 34px;
+      opacity: .22;
+    }
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .question-title {
+      text-align: center;
+      max-width: 820px;
+      margin: 30px auto 26px;
+      font-size: clamp(28px, 4.3vw, 44px);
+      line-height: 1.25;
+      font-weight: 1000;
+      letter-spacing: -0.05em;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .option {
+      min-height: 126px;
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-top: 0;
+      background: rgba(255, 253, 248, .9);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(33,24,47,.09);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .option b {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--purple);
+      color: white;
+      font-size: 26px;
+    }
+    .progress {
+      height: 12px;
+      margin: 18px 0 0;
+      background: rgba(33,24,47,.11);
+    }
+    .bar { background: linear-gradient(90deg, #6233c7, #9b7aff); }
+    .result-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .result-hero:before { display: none; }
+    .result-layout {
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+    .result-wide-card {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+      box-shadow: none;
+    }
+    .result-image-slot {
+      position: absolute;
+      left: 3.4%;
+      top: 6.4%;
+      width: 93.2%;
+      height: 55.4%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 24px;
+      z-index: 1;
+    }
+    .result-image-slot .result-wide-card {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      opacity: .985;
+      mix-blend-mode: multiply;
+      filter: saturate(.98) contrast(.99);
+    }
+    .result-choice-hotspot {
+      position: absolute;
+      top: 41.6%;
+      height: 10.9%;
+      border: 0;
+      border-radius: 14px;
+      padding: 0;
+      background: transparent;
+      color: transparent;
+      box-shadow: none;
+      z-index: 3;
+    }
+    .result-choice-hotspot:hover {
+      background: transparent;
+      transform: none;
+    }
+    .result-choice-hotspot.recycle { left: 8.1%; width: 19.9%; }
+    .result-choice-hotspot.retry { left: 29.0%; width: 15.6%; }
+    .result-choice-hotspot.coin-button { left: 45.8%; width: 15.7%; }
+    .coin-result-copy {
+      position: absolute;
+      left: 68.2%;
+      top: 47.6%;
+      width: 20.8%;
+      min-height: 9.8%;
+      display: grid;
+      align-content: center;
+      gap: .35cqw;
+      color: #21182f;
+      font-weight: 900;
+      line-height: 1.38;
+      font-size: 1.08cqw;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .coin-result-copy b {
+      color: #3b197f;
+      font-size: 1.22cqw;
+    }
+    .result-modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: rgba(247, 240, 230, .62);
+      backdrop-filter: blur(3px);
+    }
+    .result-modal-card {
+      position: relative;
+      width: min(920px, 92vw);
+      max-height: 88vh;
+      border-radius: 24px;
+      overflow: hidden;
+      background: transparent;
+    }
+    .result-modal-card img {
+      display: block;
+      width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(33, 24, 47, .18);
+    }
+    .result-modal-close {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,253,248,.92);
+      color: #21182f;
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 1000;
+      box-shadow: 0 8px 20px rgba(33,24,47,.16);
+      z-index: 2;
+    }
+    .result-modal-close:hover {
+      transform: none;
+      background: white;
+    }
+    .result-title {
+      color: #3b197f;
+      font-size: clamp(54px, 9vw, 112px);
+      letter-spacing: -0.09em;
+      text-transform: uppercase;
+      margin: 10px 0 4px;
+    }
+    .result-name {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.02;
+      font-weight: 1000;
+      letter-spacing: -0.07em;
+      margin: 0 0 18px;
+    }
+    .specimen {
+      position: relative;
+      min-height: 500px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center 38%, rgba(123,77,255,.32), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,.62), rgba(237,220,255,.52));
+    }
+    .specimen img {
+      width: min(430px, 92%);
+      border-radius: 18px;
+      object-fit: contain;
+      box-shadow: 0 22px 38px rgba(48,30,87,.22);
+    }
+    .result-block {
+      background: rgba(255,253,248,.86);
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(33,24,47,.06);
+    }
+    .article-card {
+      margin-top: 18px;
+      padding: 24px;
+      border: 1px solid rgba(123,77,255,.18);
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(239,231,255,.86), rgba(255,253,248,.92)),
+        radial-gradient(circle at top right, rgba(123,77,255,.18), transparent 36%);
+      box-shadow: 0 14px 28px rgba(48,30,87,.10);
+    }
+    .article-card h3 {
+      font-size: clamp(24px, 3vw, 34px);
+      margin-bottom: 8px;
+    }
+    .article-card a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6233c7, #7b4dff);
+      color: white;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 22px rgba(123,77,255,.24);
+    }
+    .judgement-strip {
+      margin-top: 18px;
+      padding: 22px 26px;
+      border-radius: 16px;
+      background: #21182f;
+      color: white;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .judgement-strip b { font-size: 28px; }
+    .decision-area {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 28px;
+      margin-top: 28px;
+      align-items: start;
+    }
+    .coin-box {
+      margin-top: 0;
+      border-radius: 22px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+    .decision-panel {
+      padding: 6px 0 0;
+    }
+    .decision-panel h2 {
+      font-size: clamp(30px, 4.6vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.05em;
+      margin-bottom: 8px;
+    }
+    .decision-panel h2 .circle-word {
+      display: inline-block;
+      color: var(--purple-dark);
+      border: 3px solid rgba(123,77,255,.62);
+      border-radius: 999px;
+      padding: 0 8px 2px;
+      transform: rotate(-2deg);
+    }
+    .decision-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .decision-choice {
+      min-height: 78px;
+      border-radius: 14px;
+      padding: 12px 16px;
+      border: 1px solid rgba(33,24,47,.15);
+      background: rgba(255,253,248,.86);
+      box-shadow: 0 8px 18px rgba(33,24,47,.08);
+      color: #21182f;
+      text-align: left;
+      font-weight: 1000;
+      line-height: 1.25;
+    }
+    .decision-choice small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .decision-choice.primary {
+      background: linear-gradient(135deg, #4b209b, #7442dd);
+      color: white;
+      border-color: rgba(255,255,255,.22);
+    }
+    .decision-choice.primary small { color: rgba(255,255,255,.76); }
+    .coin-preview {
+      padding: 24px;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(255,253,248,.9), rgba(246,238,255,.88)),
+        radial-gradient(circle at 50% 20%, rgba(123,77,255,.18), transparent 38%);
+      border: 1px solid rgba(123,77,255,.16);
+      box-shadow: 0 14px 28px rgba(48,30,87,.10);
+    }
+    .coin-preview h3 {
+      display: inline-block;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      background: #6a3dc7;
+      color: white;
+      transform: rotate(-2deg);
+    }
+    .coin-preview .coin {
+      margin-top: 6px;
+      margin-bottom: 16px;
+    }
+    .sticker-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .sticker-chip {
+      min-height: 70px;
+      display: grid;
+      align-content: center;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(255,253,248,.78);
+      border: 1px solid rgba(33,24,47,.10);
+      box-shadow: 0 8px 18px rgba(33,24,47,.06);
+      font-weight: 900;
+    }
+    .sticker-chip small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .share-note { background: rgba(255,253,248,.78); }
+    .footer {
+      display: none;
+      margin-top: 42px;
+      color: rgba(255,255,255,.76);
+      background: #3b197f;
+      border-radius: 40px 40px 0 0;
+      padding: 34px 18px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .footer:before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 24px;
+      background: linear-gradient(135deg, #f7f0e6 25%, transparent 25%) 0 0 / 34px 24px,
+                  linear-gradient(225deg, #f7f0e6 25%, transparent 25%) 0 0 / 34px 24px;
+    }
+    .footer b { color: white; font-size: 24px; font-style: italic; }
+
+    .design-hero .hero-count-overlay {
+      display: none !important;
+    }
+    .design-hero .hero-stat-overlay {
+      display: grid;
+    }
+    .quiz-stage.question-card {
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+    .quiz-stage .quiz-crumb {
+      display: none;
+    }
+    .quiz-stage .quiz-number-overlay {
+      display: none;
+    }
+    .quiz-stage .quiz-progress-line {
+      display: none;
+    }
+    .quiz-stage .quiz-progress-percent,
+    .quiz-stage .quiz-progress-remain {
+      display: none;
+    }
+    .quiz-stage .quiz-title-overlay {
+      left: 23.0%;
+      top: 30.4%;
+      width: 58.8%;
+      min-height: 7.0%;
+      font-size: 2.0cqw;
+      line-height: 1.18;
+      color: #21182f;
+      font-weight: 1000;
+      text-shadow: 0 1px 0 rgba(255,255,255,.55);
+    }
+    .quiz-stage .quiz-option {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 22px;
+      background: transparent;
+      box-shadow: none;
+      color: #21182f;
+      font-size: 1.26cqw;
+      line-height: 1.38;
+      font-weight: 1000;
+      text-align: left;
+      padding: 0 2.05cqw 0 7.7cqw;
+    }
+    .quiz-stage .quiz-option:hover {
+      background: transparent;
+      transform: none;
+    }
+    .quiz-stage .quiz-option b {
+      display: none;
+    }
+    .quiz-stage .quiz-option span {
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+    .quiz-stage .quiz-option.option-a { left: 22.55%; top: 39.2%; width: 29.1%; height: 15.4%; }
+    .quiz-stage .quiz-option.option-b { left: 53.25%; top: 39.2%; width: 29.1%; height: 15.4%; }
+    .quiz-stage .quiz-option.option-c { left: 22.55%; top: 56.1%; width: 29.1%; height: 15.4%; }
+    .quiz-stage .quiz-option.option-d { left: 53.25%; top: 56.1%; width: 29.1%; height: 15.4%; }
+    .quiz-stage .quiz-note-overlay {
+      display: none;
+    }
+    .result-stage.result-hero {
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero, .result-layout, .decision-area, .locked-rank { grid-template-columns: 1fr; }
+      .hero { padding: 34px 22px; min-height: auto; }
+      .hero-visual { min-height: 360px; }
+      .sticky-note.note-a { right: 4px; top: 8px; }
+      .sticky-note.note-b { right: 0; bottom: 0; }
+      .option-grid { grid-template-columns: 1fr; }
+      .question-card, .result-hero { padding: 24px 18px; }
+      .result-hero.result-stage { padding: 0; }
+      .judgement-strip { grid-template-columns: 1fr; }
+      .specimen { min-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">TOMOAI</div>
+        <div class="nav-links">
+          <button type="button" onclick="goHome()">首页</button>
+          <button type="button" onclick="startTest()">前任测试</button>
+          <button type="button" onclick="tryRenderRank()">热榜</button>
+          <button type="button" onclick="renderLab()">情感研究所</button>
+          <button type="button" onclick="renderAbout()">关于我们</button>
+        </div>
+        <button class="pill" onclick="goHome()">EXTI 前任人格测试</button>
+      </div>
+      <main id="app"></main>
+      <footer class="footer">所属 <b>TOMOAI</b> · 推荐关注「智井AI」公众号</footer>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://shdoejkpingcxkrlexhj.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNoZG9lamtwaW5nY3hrcmxleGhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxOTI5MDgsImV4cCI6MjA5NDc2ODkwOH0.gaL_1RvBCXTxPs1LLrwo1CIbVz9HTpLCS0xgPTZ1Hx8";
+    const ARTICLE_URL = "https://mp.weixin.qq.com/s/W8XjFUz_BauEJFNVCxej8w";
+    const PUBLIC_SITE_URL = "";
+
+    const SEED_COUNTS = {
+      TMG: 2, RSG: 1, CGB: 2, HPP: 2, XPC: 2, XCZ: 2, WDH: 3, KXQ: 2,
+      XJY: 3, BYG: 4, CDD: 2, GCS: 3, ZSR: 5, QWB: 5, HDG: 4, DGP: 4, BQG: 3, YHG: 3
+    };
+    const SEED_DECISIONS = { recycle: 0, retry: 0, coin_recycle: 0, coin_retry: 0, coin_blocked: 0 };
+
+    const RESULTS = {
+      TMG: { id: "TMG", name: "体面告别型前任", category: "好前任区", posterLine: "TA 没有很烂，只是已经不是我的尺码。", verdict: "这位前任属于前任界少见的文明人样本。没把分手搞成连续剧，也没在朋友圈开发布会，已经赢过很多前任物种。", observation: "TA 不算垃圾，最多算一件已经不合身但质量还行的旧衣服。", advice: "可以怀念，但别穿回去。不合身就是不合身，别因为洗干净了就觉得还能凑合。" },
+      RSG: { id: "RSG", name: "人生嘉宾型前任", category: "好前任区", posterLine: "TA 是人生嘉宾，不是长期饭票。", verdict: "TA 是你人生某一季的飞行嘉宾。出场时确实精彩，也推动过剧情，但别强行续约成常驻。", observation: "有些人适合写进回忆录，不适合拉回通讯录置顶。", advice: "感谢可以，复合慎重。节目都换季了，别老去请上一季嘉宾返场。" },
+      CGB: { id: "CGB", name: "错过但不烂型前任", category: "好前任区", posterLine: "不是烂尾，是当年技术力不够。", verdict: "这类前任属于遗憾型选手。人没坏，关系也没烂，就是当时你俩都没长出说明书。", observation: "不是不爱，是两个半成品试图谈一段成熟恋爱。", advice: "可以聊，但别靠当年可惜硬凑。遗憾不能当胶水，粘不住旧关系。" },
+      HPP: { id: "HPP", name: "和平分手型前任", category: "好前任区", posterLine: "我们没走到最后，但好在没有走到报警。", verdict: "恭喜，你抽到了前任界的稀有卡。没有互撕，没有阴阳，没有把共同好友变成陪审团，已经算人类文明奇迹。", observation: "这段关系最珍贵的地方，可能就是它没有变得很难看。", advice: "保持体面，别手贱。有些和平是靠距离维持的，靠近了可能又开始冒烟。" },
+      XPC: { id: "XPC", name: "心趴打中型前任", category: "可回收区", posterLine: "打到心趴，不等于通过售后检测。", verdict: "TA 确实打中过你的心趴。但请注意，打中心趴不代表适合带回家，有些人适合心动，不适合日常使用。", observation: "你的恋爱脑说 TA 很特别，你的理智在旁边小声说：你先别急。", advice: "可以观察，但别一感动就冲锋。先看 TA 是真更新，还是只是换了个登录界面。" },
+      XCZ: { id: "XCZ", name: "下车重启型前任", category: "可回收区", posterLine: "能不能重新上车，得看 TA 是修车还是甩锅。", verdict: "这段关系不是完全报废，更像半路爆胎。问题在于：TA 是愿意一起修车，还是站在旁边说你开车技术不行。", observation: "你们不是没路走，是上次开着开着把导航吵坏了。", advice: "可以重启，但别一键复合。先试运行，再正式上线。" },
+      WDH: { id: "WDH", name: "误会堆成山型前任", category: "可回收区", posterLine: "不是不爱，是没一个人会正常输出。", verdict: "你们最大的问题不是不爱，是俩人都像用坏掉的翻译软件谈恋爱。一句我没事，翻译出来是今晚谁都别想睡。", observation: "你俩不是没感情，是沟通系统常年 404。", advice: "想复合也行，先学说人话。别再靠猜，猜到最后全是冤案。" },
+      KXQ: { id: "KXQ", name: "可惜但清醒型前任", category: "可回收区", posterLine: "可惜是真的，不适合也是真的。", verdict: "这类前任主打一个可惜，但别上头。TA 有好的地方，但也不是天选之人，别给前任加神光。", observation: "你可以承认 TA 好过，但别把好过误判成还该继续。", advice: "适合复盘，不适合半夜转账式复合。清醒地想念，比糊涂地回头更体面。" },
+      XJY: { id: "XJY", name: "熏鸡犹豫型前任", category: "临期观察区", posterLine: "看着香，不代表吃完不闹肚子。", verdict: "这位前任像一只摆在你面前的熏鸡。看着挺香，闻着也还行，但吃完会不会噎着，系统暂时不敢保证。", observation: "你不是非要 TA，你可能只是突然馋了。", advice: "先别下单。冷静 24 小时，再问问那个劝你劝到想辞职的朋友。" },
+      BYG: { id: "BYG", name: "白月光诈骗型前任", category: "临期观察区", posterLine: "TA 不是白月光，是记忆开了美颜。", verdict: "系统检测到：你的回忆滤镜严重超标。TA 不是白月光，是你大脑自动磨皮、补光、加 BGM 之后的精修图。", observation: "你怀念的不是 TA，是被剪掉狗血剧情的纯享版恋爱。", advice: "允许怀念，禁止冲动联系。白月光可以照一照，别拿来当灯泡过日子。" },
+      CDD: { id: "CDD", name: "充电线玄学型前任", category: "临期观察区", posterLine: "偶尔能充上，不代表它没坏。", verdict: "这类前任像一根坏掉的充电线。偶尔能连上，但每次都要摆出玄学角度，一动就断，一断就急。", observation: "你以为你在修关系，其实你一直在扭自己。", advice: "别靠玄学维持感情。能稳定输出再说，不能就换线。" },
+      GCS: { id: "GCS", name: "观察室审判型前任", category: "临期观察区", posterLine: "我不是想复合，我只是观察室还没关灯。", verdict: "你对 TA 的感情已经不像恋爱了，像开了一间私人观察室。TA 发个句号，你能连夜剪出三期复盘视频。", observation: "你不是放不下 TA，你是这档节目还没看够。", advice: "先从观察室下班。别再逐帧分析了，弹幕都困了。" },
+      ZSR: { id: "ZSR", name: "诈尸人型前任", category: "垃圾桶区", posterLine: "TA 不是深情，是诈尸成功。", verdict: "TA 属于典型诈尸型前任。平时像失联人口，特殊节日突然上线，一句在吗直接把你送回恋爱脑副本。", observation: "TA 不是想你了，TA 是发现自己没人陪了。", advice: "别回。回就是剧情续费，而且大概率自动扣款。" },
+      QWB: { id: "QWB", name: "情绪外包型前任", category: "垃圾桶区", posterLine: "别当客服了，这单没人给你结算。", verdict: "TA 不是来恋爱的，是来把情绪垃圾分包给你的。你不是对象，你是 24 小时在线客服，还是不给工资那种。", observation: "TA 崩溃找你，开心找别人，稳定发挥叫一个精准投递。", advice: "停止接单。你的情绪价值不是公共资源。" },
+      HDG: { id: "HDG", name: "画饼代工厂型前任", category: "垃圾桶区", posterLine: "TA 不是深情，是画饼产能过剩。", verdict: "TA 的承诺像融资路演，未来规划讲得热血沸腾。但你等了半天，发现产品没上线，PPT 倒是越做越漂亮。", observation: "TA 不一定爱你，但 TA 很擅长让你以为明天会更好。", advice: "别再吃饼。这饼不但不管饱，还容易噎出内伤。" },
+      DGP: { id: "DGP", name: "倒打一耙型前任", category: "垃圾桶区", posterLine: "TA 最会的不是道歉，是把锅扣回你头上。", verdict: "TA 的核心技能是：把事故现场改造成你的批斗大会。明明 TA 撞了车，最后却变成你反省为什么站在路上。", observation: "你提出问题，TA 说你敏感；你表达委屈，TA 说你难搞。", advice: "不建议复燃。这类关系最大的危险，是你最后连自己委屈都不敢承认。" },
+      BQG: { id: "BQG", name: "不配咖啡型前任", category: "垃圾桶区", posterLine: "我不是不配，是 TA 不配拥有我。", verdict: "这类前任最会让你怀疑自己配不配。配被爱吗？配被尊重吗？配拥有一杯咖啡吗？系统回答：你配，TA 不配。", observation: "好的关系会让人舒展，烂的关系会让你每天自证清白。", advice: "直接下架。别再向一个不尊重你的人申请爱的资格证。" },
+      YHG: { id: "YHG", name: "有害感情垃圾型前任", category: "垃圾桶区", posterLine: "有些人不是错过，是逃过一劫。", verdict: "系统检测到高危情感污染源。这已经不是要不要挽回的问题，是你要不要保命、保心态、保清醒的问题。", observation: "有些前任不是遗憾，是人生风险提示弹窗。", advice: "密封处理，远离火源，禁止复燃。涉及威胁、骚扰、暴力、经济欺骗，先保护自己，必要时保留证据。" }
+    };
+
+    const QUESTIONS = [
+      { title: "如果把你们这段关系拍成一季节目，第一期标题最像？", options: [["《其实我们还能好好聊聊》", { repair: 2, action: 1 }], ["《感情基础有，沟通基础不基础》", { repair: 1, nostalgia: 1 }], ["《同一个坑，我反复助它破防》", { drain: 2, nostalgia: 1 }], ["《别录了，系统检测到有害插件，建议全员下车》", { danger: 3, drain: 2 }]] },
+      { title: "TA 在这段关系里，更像哪种“关系主理人”？", options: [["虽然不完美，但愿意一起改版", { repair: 2, action: 2 }], ["负责出概念，落地全靠你", { repair: 1, action: -1, drain: 1 }], ["嘴上说共创关系，实际天天让你做售后", { action: -2, drain: 2 }], ["TA 不是关系主理人，TA 是情绪烂尾楼开发商", { action: -3, drain: 3 }]] },
+      { title: "你们现在还能不能正常沟通？", options: [["能，至少能把人话说完", { repair: 2, action: 1 }], ["偶尔能，但聊着聊着就跑偏", { repair: 1, drain: 1 }], ["一沟通就开始赛博对账，谁都不服谁", { drain: 2, action: -1 }], ["沟通现场像两个客服机器人互甩工单，最后系统崩了", { drain: 3, action: -2 }]] },
+      { title: "如果复合，最大风险是什么？", options: [["以前的问题有没有真的解决", { repair: 2 }], ["热乎三天，又回老样子", { nostalgia: 1, drain: 1 }], ["看似重新开始，实际第二季重播", { drain: 2, nostalgia: 1 }], ["不是复合，是给旧 bug 续费年卡，还不支持退款", { drain: 3, danger: 1 }]] },
+      { title: "TA 当初说“我会改”的可信度像什么？", options: [["至少有行动，能看到一点变化", { action: 3, repair: 1 }], ["像限时体验会员，三天后自动过期", { action: -1, drain: 1 }], ["像预售恋爱服务，尾款付了不发货", { action: -2, drain: 2 }], ["这不是承诺，这是画饼邪修，饼都快摊成煎饼果子了", { action: -3, drain: 2 }]] },
+      { title: "TA 的道歉方式更像？", options: [["能说清楚哪里错了，也愿意补救", { action: 3, repair: 1 }], ["态度不错，但持续时间有限", { action: 1, drain: 1 }], ["“对不起”说完，下一秒开始装死", { action: -2, drain: 2 }], ["亲亲，这边建议您自行消化，平台暂不支持情绪退款", { action: -3, drain: 3 }]] },
+      { title: "TA 解决问题的方式通常是？", options: [["慢，但会面对", { action: 2, repair: 1 }], ["先拖一拖，拖到你没脾气", { action: -1, drain: 1 }], ["你在解决问题，TA 在练习隐身术", { action: -2, drain: 2 }], ["事故是 TA 造的，复盘会却开成了你的批斗大会", { action: -3, drain: 3, danger: 1 }]] },
+      { title: "如果给 TA 颁一个奖，最适合的是？", options: [["年度遗憾奖", { nostalgia: 2, repair: 1 }], ["最佳嘴硬奖", { drain: 1 }], ["逃避沟通终身成就奖", { action: -2, drain: 2 }], ["情绪外包杰出贡献奖，建议单独开票报销", { drain: 3, action: -2 }]] },
+      { title: "和 TA 在一起，你的情绪状态更像？", options: [["偶尔累，但整体还能喘气", { repair: 1 }], ["甜的时候很甜，累的时候很想退网", { nostalgia: 2, drain: 1 }], ["每天都在提供情绪价值，但没人给你发工资", { drain: 3 }], ["你不是谈恋爱，你是在浪浪山给妖怪打黑工", { drain: 4, danger: 1 }]] },
+      { title: "TA 最擅长让你产生什么错觉？", options: [["这次可能真的不一样", { repair: 1, nostalgia: 1 }], ["TA 其实还是在乎我的", { nostalgia: 2 }], ["我是不是也有很大问题", { drain: 2, danger: 1 }], ["我是不是该再给这个人一次把我创飞的机会", { drain: 3, danger: 1 }]] },
+      { title: "你们吵架现场最像？", options: [["两个成年人努力沟通", { repair: 2, action: 1 }], ["一个讲事实，一个讲感受", { repair: 1, drain: 1 }], ["一个想解决，一个想下播", { action: -2, drain: 2 }], ["观察室全员沉默，弹幕已经开始刷“这也能谈？”", { drain: 3, action: -2 }]] },
+      { title: "TA 最让你血压上来的瞬间是？", options: [["有话不好好说", { drain: 1 }], ["需要沟通时突然断网", { action: -1, drain: 1 }], ["做错事还装无辜", { drain: 2, danger: 1 }], ["明明自己把熏鸡买了，最后问你为什么没有情绪价值", { drain: 3, danger: 2 }]] },
+      { title: "TA 分手后突然联系你，最可能发什么？", options: [["“我想跟你好好聊聊。”", { repair: 2, zombie: 1 }], ["“最近还好吗？”", { zombie: 2 }], ["“其实我一直没放下。”", { zombie: 3, nostalgia: 1 }], ["“在吗？”两个字，直接把你送回恋爱脑副本", { zombie: 4, drain: 1 }]] },
+      { title: "TA 分手后的存在感像什么？", options: [["基本尊重边界", { action: 1 }], ["偶尔冒泡", { zombie: 1 }], ["想起来就撩一下，撩完继续消失", { zombie: 3, drain: 1 }], ["像弹窗广告，关了还弹，卸载以后还有残留文件", { zombie: 4, danger: 1 }]] },
+      { title: "TA 的朋友圈分手后像什么？", options: [["正常生活记录", { action: 1 }], ["偶尔暗示情绪", { nostalgia: 1, zombie: 1 }], ["阴阳怪气小作文合集", { zombie: 2, drain: 2 }], ["大型深情表演艺术展，门票免费，观众遭罪", { zombie: 3, nostalgia: 2, action: -1 }]] },
+      { title: "如果 TA 现在发来“我想你了”，你会？", options: [["先冷静看看 TA 到底想干嘛", { repair: 1 }], ["截图发给朋友开观察室", { nostalgia: 1, zombie: 1 }], ["脑子说别回，手已经开始输入", { nostalgia: 3, zombie: 2 }], ["不好意思，我已下车，师傅油门焊死", { drain: 1 }]] },
+      { title: "你现在放不下 TA，更像哪种情况？", options: [["真的还有感情", { nostalgia: 2, repair: 1 }], ["习惯还没戒掉", { nostalgia: 2 }], ["沉没成本太高，感觉自己亏麻了", { nostalgia: 3, drain: 1 }], ["不是放不下，是恋爱脑公司还没完成破产清算", { nostalgia: 4, drain: 1 }]] },
+      { title: "你最怀念 TA 的哪部分？", options: [["真实相处里的好", { nostalgia: 2, repair: 1 }], ["某些温柔瞬间", { nostalgia: 2 }], ["自己投入过的时间和感情", { nostalgia: 3 }], ["大脑自动剪出来的高光纯享版，正片里的狗血全删了", { nostalgia: 4 }]] },
+      { title: "你点开 TA 朋友圈的频率像什么？", options: [["基本不看", { action: 1 }], ["偶尔手滑", { nostalgia: 1 }], ["想起来就查一下", { nostalgia: 2, zombie: 1 }], ["像查快递物流：看看这人现在送到谁手里了", { nostalgia: 3, zombie: 2 }]] },
+      { title: "如果把 TA 放进你的记忆仓库，TA 属于？", options: [["可以体面封存的旧物", { nostalgia: 1, repair: 1 }], ["偶尔翻出来会心软的旧照片", { nostalgia: 2 }], ["看一眼就开始内耗的旧账本", { nostalgia: 2, drain: 2 }], ["需要贴封条的情感危险品，非必要不拆封", { danger: 2, drain: 2 }]] },
+      { title: "TA 有没有让你长期怀疑自己不配被爱？", options: [["没有，整体还是尊重我的", { action: 1 }], ["偶尔有，但能沟通", { drain: 1 }], ["经常让我怀疑自己是不是哪里不行", { drain: 3, danger: 2 }], ["跟 TA 在一起像每天被迫问：我基础吗？我不基础吗？", { drain: 4, danger: 3 }]] },
+      { title: "TA 有没有严重越界行为？", options: [["没有，分手后还算体面", { action: 1 }], ["情绪化过，但没有持续越界", { drain: 1 }], ["有过骚扰、逼迫沟通、反复纠缠", { danger: 3, zombie: 2 }], ["已经不是前任，是生活里的高危弹窗病毒", { danger: 4, zombie: 3 }]] },
+      { title: "TA 有没有经济、欺骗、利用感情的问题？", options: [["没有", { action: 1 }], ["有过小问题，但讲清楚了", { drain: 1 }], ["有比较严重的问题", { danger: 3, drain: 1 }], ["借钱时深情似海，还钱时查无此人，主打一个人间消失术", { danger: 4, drain: 2 }]] },
+      { title: "最后一题：如果这是最终选择，你会？", options: [["下车聊聊，但不立刻复合", { repair: 2, action: 1 }], ["先不下车，观察 TA 有没有行动", { repair: 1, nostalgia: 1 }], ["车门打开了，但我朋友在后面死死拽着我", { drain: 2, nostalgia: 1 }], ["师傅开快点，别让 TA 追上来，油钱我出", { danger: 2, drain: 2 }]] }
+    ];
+
+    const app = document.getElementById("app");
+    let currentQuestion = 0;
+    let answers = [];
+    let currentResultId = null;
+    let currentView = "home";
+    let remoteCounts = { ...SEED_COUNTS };
+    let remoteDecisions = { ...SEED_DECISIONS };
+    let statsReady = false;
+
+    function setDesignMode(enabled) {
+      document.body.classList.toggle("design-mode", enabled);
+    }
+    function designNavButtons() {
+      return `
+        <button class="design-nav-hotspot home" onclick="goHome()" aria-label="首页">首页</button>
+        <button class="design-nav-hotspot test" onclick="startTest()" aria-label="前任测试">前任测试</button>
+        <button class="design-nav-hotspot rank" onclick="tryRenderRank()" aria-label="热榜">热榜</button>
+        <button class="design-nav-hotspot lab" onclick="renderLab()" aria-label="情感研究所">情感研究所</button>
+        <button class="design-nav-hotspot about" onclick="renderAbout()" aria-label="关于我们">关于我们</button>
+        <button class="design-nav-hotspot login" onclick="startTest()" aria-label="登录注册">登录注册</button>
+      `;
+    }
+
+    function hasTested() { return localStorage.getItem("has_tested_ex") === "true"; }
+    function markTested() { localStorage.setItem("has_tested_ex", "true"); }
+    function sbHeaders(extra = {}) {
+      return { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", ...extra };
+    }
+    async function sbFetch(path, options = {}) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...options, headers: sbHeaders(options.headers || {}) });
+      if (!res.ok) throw new Error(await res.text());
+      if (res.status === 204) return null;
+      return res.json();
+    }
+    async function loadRemoteStats() {
+      try {
+        const [resultRows, decisionRows] = await Promise.all([
+          sbFetch("ex_result_counts?select=type_id,count"),
+          sbFetch("ex_decision_counts?select=decision_id,count")
+        ]);
+        remoteCounts = { ...SEED_COUNTS };
+        resultRows.forEach(row => { remoteCounts[row.type_id] = row.count; });
+        remoteDecisions = { ...SEED_DECISIONS };
+        decisionRows.forEach(row => { remoteDecisions[row.decision_id] = row.count; });
+        statsReady = true;
+      } catch (error) {
+        console.warn("Supabase stats load failed, using local seed data.", error);
+        statsReady = false;
+      }
+    }
+    async function incrementCount(table, keyName, id) {
+      try {
+        const rpc = table === "ex_result_counts" ? "increment_ex_result" : "increment_ex_decision";
+        const param = keyName === "type_id" ? "p_type_id" : "p_decision_id";
+        await sbFetch(`rpc/${rpc}`, {
+          method: "POST",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({ [param]: id })
+        });
+      } catch (error) {
+        console.warn("Supabase increment failed.", error);
+      }
+    }
+    async function recordResult(resultId) {
+      remoteCounts[resultId] = (remoteCounts[resultId] || 0) + 1;
+      await incrementCount("ex_result_counts", "type_id", resultId);
+    }
+    async function recordDecision(type) {
+      remoteDecisions[type] = (remoteDecisions[type] || 0) + 1;
+      await incrementCount("ex_decision_counts", "decision_id", type);
+    }
+    function isTrashResult(resultId) { return ["ZSR", "QWB", "HDG", "DGP", "BQG", "YHG"].includes(resultId); }
+    function isHighRiskResult(resultId) { return ["YHG", "BQG", "DGP"].includes(resultId); }
+    function resultImage(id, small = true) {
+      return `assets/result-cards/${id}${small ? "-sm" : ""}.webp`;
+    }
+    function wideResultImage(id) {
+      return `assets/result-wide/${id}.webp`;
+    }
+    function rankImage(id) {
+      return `assets/rank-icons/${id}-sm.webp`;
+    }
+    function getStats() {
+      const entries = Object.entries(remoteCounts)
+        .map(([id, count]) => ({ id, count, ...RESULTS[id] }))
+        .filter(item => item.name)
+        .sort((a, b) => b.count - a.count);
+      const total = entries.reduce((sum, item) => sum + item.count, 0) || 1;
+      const trashIds = ["ZSR", "QWB", "HDG", "DGP", "BQG", "YHG"];
+      const goodIds = ["TMG", "RSG", "CGB", "HPP"];
+      const trashCount = entries.filter(item => trashIds.includes(item.id)).reduce((sum, item) => sum + item.count, 0);
+      const goodCount = entries.filter(item => goodIds.includes(item.id)).reduce((sum, item) => sum + item.count, 0);
+      return { total, top: entries, trashRate: Math.round((trashCount / total) * 100), goodRate: Math.round((goodCount / total) * 100) };
+    }
+
+    async function goHome() {
+      currentQuestion = 0; answers = []; currentResultId = null;
+      renderHome();
+      loadRemoteStats().then(() => {
+        if (currentView === "home") renderHome();
+      }).catch(() => {});
+      window.scrollTo(0, 0);
+    }
+    function renderHome() {
+      currentView = "home";
+      setDesignMode(true);
+      const stats = getStats();
+      app.innerHTML = `
+        <section class="hero design-hero wide-stage" aria-label="这个前任能挽回吗？520 特别企划 EXTI 前任人格测试">
+          ${designNavButtons()}
+          <button class="hero-hotspot start" onclick="startTest()" aria-label="开始检测">开始检测</button>
+          <button class="hero-hotspot rank" onclick="tryRenderRank()" aria-label="看看热榜">看看热榜</button>
+          <div class="hero-count-overlay">
+            <span class="avatar-stack">
+              <img src="assets/web/avatar-1.svg" alt="">
+              <img src="assets/web/avatar-2.svg" alt="">
+              <img src="assets/web/avatar-3.svg" alt="">
+              <img src="assets/web/avatar-4.svg" alt="">
+            </span>
+            <span>已有 ${stats.total.toLocaleString()} 人完成测试</span>
+          </div>
+          <div class="hero-stat-overlay total"><strong>${stats.total.toLocaleString()}<em>人</em></strong><span>已填写人数</span></div>
+          <div class="hero-stat-overlay trash"><strong>${stats.trashRate}%</strong><span>垃圾桶浓度</span></div>
+          <div class="hero-stat-overlay good"><strong>${stats.goodRate}%</strong><span>好前任稀有度</span></div>
+        </section>
+      `;
+    }
+    function renderHomeLockedRank() {
+      return `<section class="section locked-rank">
+        <div>
+          <h2 class="section-title">今日前任热榜</h2>
+          <div class="rank-blur">
+            ${Object.values(RESULTS).slice(0, 3).map((item, index) => rankItem({ ...item, count: ["92%","88%","86%"][index] }, index)).join("")}
+          </div>
+        </div>
+        <div class="lock-visual">
+          <img src="assets/web/lock-sticker.png" alt="热榜未解锁">
+          <h2>热榜暂未解锁</h2>
+          <p class="muted">完成一次前任检测后，即可查看全国前任物种排名。</p>
+          <div class="actions"><button class="btn btn-primary" onclick="tryRenderRank()">🔒 去做测试解锁热榜</button></div>
+        </div>
+      </section>`;
+    }
+    function renderHomeUnlockedRank(stats) {
+      return `<section class="section"><h2 class="section-title">今日前任热榜</h2><p class="muted">你已完成检测，热榜已解锁。如有雷同，说明大家都没少吃爱情的苦。</p>${stats.top.slice(0, 5).map((item, index) => rankItem(item, index)).join("")}<div class="actions"><button class="btn btn-soft" onclick="tryRenderRank()">查看完整热榜</button></div></section>`;
+    }
+    function rankItem(item, index) {
+      return `<div class="rank-item"><div class="rank-no">#${index + 1}</div><img class="rank-avatar" src="${rankImage(item.id)}" alt="${item.name}"><div><h3>${item.id}｜${item.name}</h3><p class="muted">${item.posterLine}</p></div><div class="rank-count">${item.count} 人</div></div>`;
+    }
+    function startTest() {
+      currentView = "quiz";
+      currentQuestion = 0; answers = []; currentResultId = null;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    }
+    function renderQuestion() {
+      setDesignMode(true);
+      const q = QUESTIONS[currentQuestion];
+      const percent = Math.round(((currentQuestion + 1) / QUESTIONS.length) * 100);
+      const remainingMinutes = Math.max(1, Math.ceil((QUESTIONS.length - currentQuestion) / 2.8));
+      const optionClasses = ["option-a", "option-b", "option-c", "option-d"];
+      app.innerHTML = `
+        <section class="question-card page-stage quiz-stage wide-stage">
+          ${designNavButtons()}
+          <button class="stage-hotspot quiz-back-home" onclick="goHome()" aria-label="返回首页">返回首页</button>
+          <button class="stage-hotspot quiz-prev" onclick="prevQuestion()" aria-label="上一题" ${currentQuestion === 0 ? "disabled" : ""}>上一题</button>
+          <button class="stage-hotspot quiz-exit" onclick="goHome()" aria-label="退出测试">退出测试</button>
+          <div class="quiz-crumb">←　返回首页　/　520 特别企划 · EXTI 前任人格测试</div>
+          <div class="quiz-number-overlay">第 <strong>${currentQuestion + 1}</strong> / ${QUESTIONS.length} 题</div>
+          <div class="quiz-progress-line"><div class="bar" style="width:${percent}%"></div></div>
+          <div class="quiz-progress-percent">${percent}%</div>
+          <div class="quiz-progress-remain">预计剩余 ${remainingMinutes} 分钟</div>
+          <div class="quiz-title-overlay">${q.title}</div>
+          ${q.options.map((option, index) => `<button class="option quiz-option ${optionClasses[index]}" onclick="chooseOption(${index})"><b>${String.fromCharCode(65 + index)}</b><span>${option[0]}</span></button>`).join("")}
+          <div class="quiz-note-overlay">中途退出不会保存进度哦~<br>再坚持一下，真相马上揭晓！</div>
+        </section>`;
+    }
+    function chooseOption(index) {
+      answers[currentQuestion] = index;
+      if (currentQuestion < QUESTIONS.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+        window.scrollTo(0, 0);
+      } else {
+        showLoadingAndResult();
+      }
+    }
+    function prevQuestion() {
+      if (currentQuestion > 0) { currentQuestion--; renderQuestion(); }
+    }
+    function calculateScores() {
+      const scores = { repair: 0, action: 0, drain: 0, zombie: 0, nostalgia: 0, danger: 0 };
+      answers.forEach((answerIndex, qIndex) => {
+        const score = QUESTIONS[qIndex].options[answerIndex][1];
+        Object.keys(score).forEach(key => { scores[key] = (scores[key] || 0) + score[key]; });
+      });
+      return scores;
+    }
+    function getResult(scores) {
+      const { repair, action, drain, zombie, nostalgia, danger } = scores;
+      if (danger >= 9) return "YHG";
+      if (danger >= 7 && drain >= 7) return "BQG";
+      if (drain >= 8 && danger >= 5) return "DGP";
+      if (drain >= 9 && action <= 4) return "QWB";
+      if (zombie >= 9) return "ZSR";
+      if (action <= 3 && repair >= 6) return "HDG";
+      if (danger <= 2 && drain <= 3 && zombie <= 3 && nostalgia >= 6 && repair <= 5) return "RSG";
+      if (danger <= 2 && drain <= 3 && zombie <= 3 && repair <= 4) return "HPP";
+      if (danger <= 3 && drain <= 5 && repair >= 6 && action >= 6) return "CGB";
+      if (danger <= 3 && drain <= 4 && repair >= 5 && nostalgia >= 5) return "TMG";
+      if (repair >= 8 && action >= 7 && danger <= 3) return "XPC";
+      if (repair >= 7 && action >= 6 && drain <= 6) return "XCZ";
+      if (repair >= 7 && action >= 4 && drain <= 6) return "WDH";
+      if (repair >= 6 && nostalgia >= 5 && danger <= 3) return "KXQ";
+      if (nostalgia >= 9 && repair <= 5) return "BYG";
+      if (nostalgia >= 8 && drain >= 5) return "GCS";
+      if (repair >= 5 && nostalgia >= 6 && drain >= 5) return "XJY";
+      if (repair >= 5 && action <= 5 && drain >= 5) return "CDD";
+      return "KXQ";
+    }
+    function showLoadingAndResult() {
+      app.innerHTML = `<section class="question-card"><h2>正在生成前任检测报告……</h2><p class="muted">正在扫描前任残留文件……</p><p class="muted">正在检测回忆滤镜浓度……</p><p class="muted">正在确认 TA 是否属于可回收物……</p></section>`;
+      setTimeout(async () => {
+        const scores = calculateScores();
+        currentResultId = getResult(scores);
+        markTested();
+        renderResult();
+        window.scrollTo(0, 0);
+        recordResult(currentResultId)
+          .then(loadRemoteStats)
+          .catch(() => {});
+      }, 900);
+    }
+    function getRankInfo(resultId) {
+      const stats = getStats();
+      const index = stats.top.findIndex(item => item.id === resultId);
+      return { rank: index + 1, count: stats.top[index]?.count || 0 };
+    }
+    function renderResult() {
+      currentView = "result";
+      setDesignMode(true);
+      const result = RESULTS[currentResultId];
+      app.innerHTML = `
+        <section class="result-hero page-stage result-stage wide-stage">
+          <img class="stage-bg" src="assets/web/fixed/page-3.png" alt="">
+          ${designNavButtons()}
+          <button class="result-choice-hotspot recycle" onclick="makeDecision('recycle')" aria-label="确认回收，封存处理">确认回收，封存处理</button>
+          <button class="result-choice-hotspot retry" onclick="makeDecision('retry')" aria-label="我想再试试">我想再试试</button>
+          <button class="result-choice-hotspot coin-button" onclick="flipCoin()" aria-label="抛硬币决定">抛硬币决定</button>
+          <div id="coinResult" class="coin-result-copy">
+            <b>交给命运前，先交给理智。</b>
+            <span>硬币只负责提醒你别上头。</span>
+          </div>
+        </section>
+        <div class="result-modal-mask">
+          <div class="result-modal-card">
+            <button class="result-modal-close" onclick="this.closest('.result-modal-mask').remove()" aria-label="关闭结果">×</button>
+            <img src="${wideResultImage(result.id)}" alt="${result.id}｜${result.name}">
+          </div>
+        </div>`;
+    }
+    function showRecycleModal() {
+      const modal = document.createElement("div");
+      modal.className = "modal-mask";
+      modal.innerHTML = `<div class="modal"><svg class="trash-anim" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg"><g class="trash-impact"><path d="M108 112L96 92" stroke="#7B4DFF" stroke-width="4" stroke-linecap="round"/><path d="M122 108L132 88" stroke="#7B4DFF" stroke-width="4" stroke-linecap="round"/><circle cx="116" cy="124" r="11" fill="#B297FF" opacity="0.9"/></g><g><ellipse cx="112" cy="164" rx="42" ry="9" fill="rgba(33,24,47,0.12)"/><rect x="76" y="82" width="72" height="82" rx="12" fill="#21182F"/><rect x="88" y="102" width="7" height="42" rx="3.5" fill="rgba(255,255,255,0.13)"/><rect x="109" y="102" width="7" height="42" rx="3.5" fill="rgba(255,255,255,0.13)"/><rect x="130" y="102" width="7" height="42" rx="3.5" fill="rgba(255,255,255,0.13)"/></g><g class="throw-ex"><circle cx="112" cy="42" r="9" fill="#FFD8BE"/><rect x="103" y="54" width="18" height="25" rx="9" fill="#7B4DFF"/><line x1="112" y1="78" x2="104" y2="96" stroke="#7B4DFF" stroke-width="5" stroke-linecap="round"/><line x1="112" y1="78" x2="120" y2="96" stroke="#7B4DFF" stroke-width="5" stroke-linecap="round"/></g><g class="trash-lid"><rect x="68" y="70" width="88" height="14" rx="7" fill="#7B4DFF"/><rect x="100" y="58" width="24" height="9" rx="4.5" fill="#7B4DFF"/></g><g class="manga-text"><text x="164" y="54" fill="#21182F" font-size="24" font-weight="900" transform="rotate(-8 164 54)">咣！</text></g></svg><h3>回收成功，禁止捡回</h3><p>前任已封存处理。桶盖已盖严，建议勿翻。</p><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>`;
+      document.body.appendChild(modal);
+    }
+    function showMilkModal() {
+      const old = document.querySelector(".milk-modal-mask");
+      if (old) old.remove();
+      const modal = document.createElement("div");
+      modal.className = "modal-mask milk-modal-mask";
+      modal.innerHTML = `<div class="milk-modal"><svg class="milk-scene" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg"><g class="can-speed-lines"><path d="M42 82L68 90" stroke="#D8CCFF" stroke-width="4" stroke-linecap="round"/><path d="M30 104L64 108" stroke="#D8CCFF" stroke-width="4" stroke-linecap="round"/><path d="M192 90L218 82" stroke="#D8CCFF" stroke-width="4" stroke-linecap="round"/><path d="M196 108L230 104" stroke="#D8CCFF" stroke-width="4" stroke-linecap="round"/></g><ellipse class="can-shadow" cx="130" cy="178" rx="48" ry="12" fill="rgba(123,77,255,0.18)"/><g class="milk-can-group"><rect x="90" y="44" width="80" height="120" rx="24" fill="#ffffff" stroke="#E64848" stroke-width="4"/><ellipse cx="130" cy="44" rx="34" ry="8" fill="#E64848"/><rect x="90" y="76" width="80" height="38" fill="#E64848"/><circle cx="130" cy="126" r="16" fill="#FFF2D9"/><circle cx="124" cy="122" r="2.2" fill="#21182F"/><circle cx="136" cy="122" r="2.2" fill="#21182F"/><path d="M124 132C127 135 133 135 136 132" stroke="#21182F" stroke-width="2.4" stroke-linecap="round"/><text x="130" y="66" text-anchor="middle" font-size="14" font-weight="900" fill="#E64848">忘崽牛奶</text><text x="130" y="98" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">喝了就别回头</text><path class="can-shine" d="M108 60C104 78 102 106 106 142" stroke="rgba(255,255,255,0.65)" stroke-width="6" stroke-linecap="round"/></g><g class="milk-text-pop"><path d="M62 18H198C206 18 212 24 212 32V54C212 62 206 68 198 68H140L132 78L124 68H62C54 68 48 62 48 54V32C48 24 54 18 62 18Z" fill="#FFF3F3" stroke="#E64848" stroke-width="3"/><text x="130" y="48" text-anchor="middle" fill="#21182F" font-size="18" font-weight="900">忘了那个崽！</text></g></svg><h3>恋爱脑急救包已送达</h3><p>系统送你一罐忘崽牛奶，先把上头冷藏一下。</p><div class="milk-slogan">缺爱就来学 AI<br>学 AI 马上有爱</div><p class="milk-note">推荐关注「智井AI」公众号。前任未必能升级，但你可以。</p><button class="btn btn-primary" onclick="closeMilkModal()">知道了</button></div>`;
+      document.body.appendChild(modal);
+    }
+    function closeModal() {
+      const modal = document.querySelector(".modal-mask");
+      if (modal) modal.remove();
+    }
+    function closeMilkModal() {
+      const modal = document.querySelector(".milk-modal-mask");
+      if (modal) modal.remove();
+    }
+    function confirmRetry(button) {
+      if (!button.dataset.confirmed) {
+        button.dataset.confirmed = "true";
+        button.textContent = "你确定吗？";
+        button.classList.remove("btn-soft");
+        button.classList.add("btn-danger");
+        return;
+      }
+      makeDecision("retry");
+    }
+    async function makeDecision(type) {
+      if (type === "recycle") {
+        await recordDecision("recycle");
+        showRecycleModal();
+      }
+      if (type === "retry") {
+        await recordDecision("retry");
+        if (isTrashResult(currentResultId)) {
+          showCoinMessage("系统提示：慎重", "想试可以，但先看行动，别替承诺买单。", "试试复合", true);
+          return;
+        }
+        showCoinMessage("进入观察期", "只聊一次，先看行动，不急着复合。", "试试复合");
+      }
+    }
+    function flipCoin() {
+      const dangerous = isHighRiskResult(currentResultId);
+      const target = document.getElementById("coinResult");
+      target.innerHTML = `<b>硬币正在转。</b><span>先别急，理智也在排队发言。</span>`;
+      setTimeout(async () => {
+        if (dangerous) {
+          await recordDecision("coin_blocked");
+          showCoinMessage("硬币被没收", "高危结果不适合交给玄学，先保护自己。", "系统没收", true);
+          return;
+        }
+        const side = Math.random() < 0.5 ? "coin_recycle" : "coin_retry";
+        await recordDecision(side);
+        if (side === "coin_recycle") {
+          showCoinMessage("硬币落地：回收", "封存比复燃更清醒，今晚别翻聊天记录。", "确认回收");
+        } else {
+          showCoinMessage("硬币落地：再试", "可以沟通一次，但别立刻把自己交出去。", "试试复合", isTrashResult(currentResultId));
+        }
+      }, 1300);
+    }
+    function showCoinMessage(title, text, coinText, showMilk = false) {
+      const target = document.getElementById("coinResult");
+      if (!target) return;
+      target.innerHTML = `<b>${title}</b><span>${text}</span>`;
+      if (showMilk) setTimeout(showMilkModal, 450);
+    }
+    function getShareUrl() {
+      if (PUBLIC_SITE_URL) return PUBLIC_SITE_URL;
+      const cleanPath = window.location.pathname.replace(/\/index\.html$/, "/");
+      return `${window.location.origin}${cleanPath}`;
+    }
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const chars = Array.from(text);
+      let line = "";
+      let lines = [];
+      chars.forEach(char => {
+        const testLine = line + char;
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          lines.push(line);
+          line = char;
+        } else {
+          line = testLine;
+        }
+      });
+      if (line) lines.push(line);
+      if (maxLines && lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        while (ctx.measureText(`${lines[lines.length - 1]}...`).width > maxWidth && lines[lines.length - 1].length > 0) {
+          lines[lines.length - 1] = lines[lines.length - 1].slice(0, -1);
+        }
+        lines[lines.length - 1] += "...";
+      }
+      lines.forEach((item, index) => ctx.fillText(item, x, y + index * lineHeight));
+      return y + lines.length * lineHeight;
+    }
+    async function loadQrImage(url) {
+      const qrUrl = `https://quickchart.io/qr?text=${encodeURIComponent(url)}&size=260&margin=1`;
+      const response = await fetch(qrUrl);
+      if (!response.ok) throw new Error("QR code request failed");
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          resolve(image);
+        };
+        image.onerror = reject;
+        image.src = objectUrl;
+      });
+    }
+    async function downloadSharePoster() {
+      if (!currentResultId) return;
+      const result = RESULTS[currentResultId];
+      const shareUrl = getShareUrl();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1440;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#f7f0e6";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const bg = ctx.createRadialGradient(160, 80, 20, 160, 80, 720);
+      bg.addColorStop(0, "rgba(123,77,255,.22)");
+      bg.addColorStop(1, "rgba(123,77,255,0)");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#21182f";
+      ctx.font = "900 46px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.fillText("这个前任能挽回吗？", 72, 112);
+      ctx.fillStyle = "#7b4dff";
+      ctx.font = "800 28px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.fillText("EXTI 前任人格测试 · TOMOAI", 72, 158);
+
+      ctx.fillStyle = "#fffdf8";
+      roundRect(ctx, 56, 220, 968, 835, 44);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(33,24,47,.12)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#7b4dff";
+      ctx.font = "1000 72px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.fillText(result.id, 104, 330);
+      ctx.fillStyle = "#21182f";
+      ctx.font = "1000 58px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      drawWrappedText(ctx, result.name, 104, 408, 820, 72, 2);
+
+      ctx.fillStyle = "#efe7ff";
+      roundRect(ctx, 104, 515, 260, 62, 31);
+      ctx.fill();
+      ctx.fillStyle = "#5934d6";
+      ctx.font = "800 28px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.fillText(result.category, 132, 555);
+
+      ctx.fillStyle = "#21182f";
+      ctx.font = "900 40px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.fillText("今日判词", 104, 665);
+      ctx.fillStyle = "#21182f";
+      ctx.font = "900 46px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      let nextY = drawWrappedText(ctx, result.posterLine, 104, 735, 820, 62, 3);
+
+      ctx.fillStyle = "#756a7f";
+      ctx.font = "400 30px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      nextY = drawWrappedText(ctx, result.advice, 104, Math.max(nextY + 70, 910), 820, 46, 3);
+
+      ctx.fillStyle = "#21182f";
+      roundRect(ctx, 56, 1110, 968, 250, 38);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.84)";
+      ctx.font = "800 34px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.fillText("扫码测测你的前任", 104, 1190);
+      ctx.fillStyle = "rgba(255,255,255,.68)";
+      ctx.font = "400 26px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      drawWrappedText(ctx, shareUrl, 104, 1242, 560, 36, 2);
+
+      try {
+        const qrImage = await loadQrImage(shareUrl);
+        ctx.fillStyle = "#fffdf8";
+        roundRect(ctx, 770, 1150, 180, 180, 20);
+        ctx.fill();
+        ctx.drawImage(qrImage, 785, 1165, 150, 150);
+      } catch (error) {
+        ctx.fillStyle = "#fffdf8";
+        roundRect(ctx, 760, 1150, 210, 180, 20);
+        ctx.fill();
+        ctx.fillStyle = "#21182f";
+        ctx.font = "800 24px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        drawWrappedText(ctx, "二维码生成失败，请复制链接分享", 782, 1210, 170, 34, 3);
+      }
+
+      const link = document.createElement("a");
+      link.download = `EXTI-${result.id}-前任检测报告.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + width, y, x + width, y + height, radius);
+      ctx.arcTo(x + width, y + height, x, y + height, radius);
+      ctx.arcTo(x, y + height, x, y, radius);
+      ctx.arcTo(x, y, x + width, y, radius);
+      ctx.closePath();
+    }
+    async function copyShareLink() {
+      const url = getShareUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("测试链接已复制");
+      } catch (error) {
+        window.prompt("复制这个链接分享给朋友：", url);
+      }
+    }
+    function showToast(text) {
+      const old = document.querySelector(".toast");
+      if (old) old.remove();
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = text;
+      toast.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;background:#21182f;color:white;padding:12px 16px;border-radius:999px;font-weight:800;box-shadow:0 12px 30px rgba(33,24,47,.22)";
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 1800);
+    }
+    function openAiArticle() {
+      window.open(ARTICLE_URL, "_blank", "noopener,noreferrer");
+    }
+    function showAiArticleModal() {
+      const old = document.querySelector(".ai-modal");
+      if (old) old.remove();
+      const modal = document.createElement("div");
+      modal.className = "modal-mask ai-modal";
+      modal.innerHTML = `
+        <div class="modal">
+          <h3>谈什么恋爱，不如谈 AI。</h3>
+          <p>恋爱会让人反复内耗，学 AI 至少真的能升级自己。先看这篇，给自己补点能量。</p>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="openAiArticle(); this.closest('.modal-mask').remove()">去看智井AI文章</button>
+            <button class="btn btn-ghost" onclick="this.closest('.modal-mask').remove()">我再想想</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+    async function tryRenderRank() {
+      await loadRemoteStats();
+      renderRank();
+    }
+    function renderRankLocked() {
+      currentView = "rank-locked";
+      setDesignMode(false);
+      app.innerHTML = `<section class="hero"><span class="pill">热榜未解锁</span><h1>先别偷看答案。</h1><p class="lead">完成一次前任检测，才能解锁全国前任物种热榜。不然你只是来围观别人前任，系统不批。</p><div class="section" style="box-shadow:none"><h2>解锁条件</h2><p class="muted">做完 24 道题，生成你的 EXTI 前任人格结果后，排行榜会自动开放。</p></div><div class="actions"><button class="btn btn-primary" onclick="startTest()">开始检测前任</button><button class="btn btn-ghost" onclick="goHome()">回首页</button></div></section>`;
+      window.scrollTo(0, 0);
+    }
+    function renderRank() {
+      currentView = "rank";
+      setDesignMode(true);
+      const stats = getStats();
+      const top = stats.top.slice(0, 5);
+      app.innerHTML = `
+        <section class="section page-stage rank-stage wide-stage">
+          ${designNavButtons()}
+          <div class="rank-stat-overlay total"><strong>${stats.total.toLocaleString()}</strong><span>已填写人数</span></div>
+          <div class="rank-stat-overlay trash"><strong>${stats.trashRate}%</strong><span>垃圾桶浓度</span></div>
+          <div class="rank-stat-overlay good"><strong>${stats.goodRate}%</strong><span>好前任稀有度</span></div>
+          <div class="rank-list-overlay">
+            ${top.map((item, index) => `
+              <div class="rank-row-overlay">
+                <div class="rank-no">#${index + 1}</div>
+                <img src="${rankImage(item.id)}" alt="${item.name}">
+                <div>
+                  <h3>${item.id}｜${item.name}</h3>
+                  <p>${item.posterLine}</p>
+                </div>
+                <div class="rank-count">${item.count} 人</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>`;
+      window.scrollTo(0, 0);
+    }
+    function renderLab() {
+      currentView = "lab";
+      setDesignMode(true);
+      app.innerHTML = `
+        <section class="section page-stage lab-stage wide-stage">
+          ${designNavButtons()}
+        </section>`;
+      window.scrollTo(0, 0);
+    }
+    function renderAbout() {
+      currentView = "about";
+      setDesignMode(true);
+      app.innerHTML = `
+        <section class="section page-stage about-stage wide-stage">
+          ${designNavButtons()}
+          <button class="article-hotspot article-1" onclick="showAiArticleModal()" aria-label="前任回头的信号，你收到了吗？">前任回头的信号，你收到了吗？</button>
+          <button class="article-hotspot article-2" onclick="showAiArticleModal()" aria-label="如何放下一个你很爱的人？">如何放下一个你很爱的人？</button>
+          <button class="article-hotspot article-3" onclick="openAiArticle()" aria-label="521缺爱，就来学AI">521缺爱，就来学AI</button>
+        </section>`;
+      window.scrollTo(0, 0);
+    }
+
+    goHome();
+  </script>
+</body>
+</html>
